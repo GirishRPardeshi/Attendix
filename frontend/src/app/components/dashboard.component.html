@@ -1,0 +1,113 @@
+<div class="dashboard-container" *ngIf="hasData || loading">
+
+    <!-- Header & Shared Actions -->
+    <div class="dashboard-header">
+        <div class="header-left">
+            <div class="report-tabs">
+                <button (click)="onReportSwitch('typeA')" [class.active]="activeReport === 'typeA'">
+                    <i class="lucide-file-text"></i> In/Out Duration (A)
+                </button>
+                <button (click)="onReportSwitch('typeB')" [class.active]="activeReport === 'typeB'">
+                    <i class="lucide-calendar-days"></i> Monthly Detailed (B)
+                </button>
+            </div>
+        </div>
+
+        <div class="header-right" *ngIf="hasData">
+            <button class="export-btn" (click)="exportToCSV()" title="Download current view as CSV">
+                <i class="lucide-download"></i> Export CSV
+            </button>
+        </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filter-bar" *ngIf="!loading && hasData">
+        <div class="filter-group">
+            <label><i class="lucide-calendar"></i> Date</label>
+            <select [(ngModel)]="selectedDate" (change)="applyFilters()">
+                <option value="">All Dates</option>
+                <option *ngFor="let date of availableDates" [value]="date">{{ date }}</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label><i class="lucide-user"></i> Employee ID</label>
+            <select [(ngModel)]="selectedEmp" (change)="applyFilters()">
+                <option value="">All Employees</option>
+                <option *ngFor="let emp of availableEmps" [value]="emp">{{ emp }}</option>
+            </select>
+        </div>
+        <button class="reset-btn" (click)="selectedDate=''; selectedEmp=''; applyFilters()"
+            *ngIf="selectedDate || selectedEmp">
+            Reset Filters
+        </button>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-grid" *ngIf="!loading && hasData">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="lucide-users"></i></div>
+            <div class="stat-info">
+                <span class="label">Present ({{ stats.label }})</span>
+                <span class="value">{{ stats.present }}</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon trend"><i class="lucide-clock"></i></div>
+            <div class="stat-info">
+                <span class="label">Avg Hours ({{ stats.label }})</span>
+                <span class="value">{{ stats.avgHours | number:'1.1-1' }}h</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon alert"><i class="lucide-user-x"></i></div>
+            <div class="stat-info">
+                <span class="label">Absent ({{ stats.label }})</span>
+                <span class="value">{{ stats.absent }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid" *ngIf="!loading && hasData">
+
+        <!-- Primary Chart (Bar - only show if there is a trend) -->
+        <div class="chart-card" [class.large]="showTrendChart" *ngIf="showTrendChart">
+            <div class="chart-header">
+                <h3>Presence Trend</h3>
+                <p>Daily employee attendance overview</p>
+            </div>
+            <div class="chart-box">
+                <canvas baseChart [data]="barData" [options]="barChartOptions" type="bar"></canvas>
+            </div>
+        </div>
+
+        <!-- Secondary Chart (Line - Avg Hours - only for Type A) -->
+        <div class="chart-card" *ngIf="activeReport === 'typeA' && showTrendChart">
+            <div class="chart-header">
+                <h3>Efficiency Analysis</h3>
+                <p>Average working hours over time</p>
+            </div>
+            <div class="chart-box">
+                <canvas baseChart [data]="lineData" [options]="lineChartOptions" type="line"></canvas>
+            </div>
+        </div>
+
+        <!-- Distribution Chart (Pie) -->
+        <div class="chart-card" [class.large]="!showTrendChart">
+            <div class="chart-header">
+                <h3>Status Distribution</h3>
+                <p>Presence vs Absence breakdown ({{ stats.label }})</p>
+            </div>
+            <div class="chart-box small">
+                <canvas baseChart [data]="pieData" [options]="pieChartOptions" type="pie"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-state" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Crunching the numbers...</p>
+    </div>
+</div>

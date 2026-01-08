@@ -1,0 +1,60 @@
+<div class="app-container">
+  <!-- Top Navigation / Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <div class="brand">
+        <div class="logo-box">
+          <i class="lucide-activity"></i>
+        </div>
+        <div>
+          <h1>Attendix Pro</h1>
+          <p>Enterprise Attendance Analytics</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="user-profile">
+          <span class="user-role">Super Admin(Girish)</span>
+          <div class="user-avatar">GP</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Single Page Content -->
+  <main class="main-content">
+
+    <!-- Upload Section -->
+    <section class="page-section">
+      <div class="section-header">
+        <h2>Data Acquisition</h2>
+        <p>Upload your monthly or daily attendance reports to begin processing</p>
+      </div>
+      <app-upload></app-upload>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="page-section" *ngIf="hasDashboardData">
+      <div class="section-header">
+        <h2>Performance Analytics</h2>
+        <p>Visualizing employee presence, duration, and trends</p>
+      </div>
+      <app-dashboard></app-dashboard>
+    </section>
+
+  </main>
+
+  <!-- Alerts / Toast Container -->
+  <div class="alerts-container">
+    <div *ngFor="let alert of alerts" class="alert-toast" [class]="alert.type">
+      <div class="alert-icon">
+        <i *ngIf="alert.type === 'success'" class="lucide-check-circle"></i>
+        <i *ngIf="alert.type === 'error'" class="lucide-alert-circle"></i>
+        <i *ngIf="alert.type === 'info'" class="lucide-info"></i>
+      </div>
+      <span class="alert-msg">{{ alert.message }}</span>
+      <button class="alert-close" (click)="removeAlert(alert.id)">&times;</button>
+    </div>
+  </div>
+
+  <router-outlet />
+</div>

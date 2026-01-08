@@ -1,0 +1,52 @@
+<div class="upload-container">
+  <!-- Card A -->
+  <div class="upload-card">
+    <div class="card-header">
+      <div class="icon-circle">
+        <i class="lucide-file-text"></i>
+      </div>
+      <h3>In/Out Duration</h3>
+      <p>Daily duration attendance report</p>
+    </div>
+
+    <!-- Upload Zone -->
+    <div class="upload-zone" (click)="fileInputA.click()">
+      <input type="file" #fileInputA (change)="onFileSelected($event, 'a')" hidden accept=".csv, .xls, .xlsx">
+
+      <!-- Initial State -->
+      <div class="upload-info" *ngIf="!uploadingA">
+        <span class="btn-upload">Select File</span>
+      </div>
+
+      <!-- Loading State -->
+      <div class="uploading" *ngIf="uploadingA">
+        <div class="spinner"></div>
+        <p>Integrating data...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card B -->
+  <div class="upload-card">
+    <div class="card-header">
+      <div class="icon-circle secondary">
+        <i class="lucide-calendar-days"></i>
+      </div>
+      <h3>Monthly Detailed</h3>
+      <p>Specialized monthly report</p>
+    </div>
+
+    <div class="upload-zone" (click)="fileInputB.click()">
+      <input type="file" #fileInputB (change)="onFileSelected($event, 'b')" hidden accept=".csv, .xls, .xlsx">
+
+      <div class="upload-info" *ngIf="!uploadingB">
+        <span class="btn-upload">Select File</span>
+      </div>
+
+      <div class="uploading" *ngIf="uploadingB">
+        <div class="spinner"></div>
+        <p>Integrating data...</p>
+      </div>
+    </div>
+  </div>
+</div>
